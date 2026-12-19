@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support the OpenWrt builds</title>
+<meta name="description" content="Support the free OpenWrt builds for Xiaomi AX3200 / Redmi AX6S and TP-Link Archer A5 v4 / C50 v4.">
+<meta property="og:title" content="Support the OpenWrt builds">
+<meta property="og:description" content="Xiaomi AX3200 / Redmi AX6S · TP-Link Archer A5 v4 / C50 v4. Ko-fi · GitHub Sponsors · USDT (TON)">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #5b6470;
+    --border: #e2e5ea; --accent: #0969da; --accent-text: #ffffff; --mark: #0969da;
+    --warn-bg: #fff8e5; --warn-border: #f0d58c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #9aa4b0;
+      --border: #30363d; --accent: #1f6feb; --accent-text: #ffffff; --mark: #58a6ff;
+      --warn-bg: #2b2411; --warn-border: #6b5a22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .lang { display: flex; gap: 4px; }
+  .lang button {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 4px 10px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 14px;
+  }
+  .lang button[aria-pressed="true"] { border-color: var(--mark); color: var(--mark); font-weight: 600; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 18px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 6px; }
+  .builds { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .builds a { color: var(--mark); }
+  .grid { display: grid; gap: 14px; }
+  .ton .qr { margin: 10px auto 0; }
+  @media (min-width: 640px) {
+    .card .btn { align-self: flex-start; min-width: 260px; }
+    .ton { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
+    .ton .qr { grid-column: 2; grid-row: 1; margin: 0; }
+    .ton .row .btn { min-width: 0; }
+  }
+  .ton-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h2 { font-size: 18px; margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .btn {
+    display: inline-block; text-align: center; text-decoration: none; cursor: pointer;
+    background: var(--accent); color: var(--accent-text); border: 0; border-radius: 8px;
+    padding: 11px 14px; font: inherit; font-weight: 600; margin-top: auto;
+  }
+  .btn.secondary { background: transparent; color: var(--mark); border: 1px solid var(--mark); }
+  .addr {
+    font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    word-break: break-all; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; user-select: all;
+  }
+  .qr { width: 168px; height: 168px; align-self: center; background: #fff; border-radius: 8px; padding: 6px; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 8px;
+    padding: 8px 10px; font-size: 14px; color: var(--text);
+  }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row .btn { flex: 1 1 140px; margin-top: 0; }
+  .empty { color: var(--muted); }
+  /* Terminal touches */
+  h1, .card h2, .btn, .top strong, .lang button, .warn {
+    font-family: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+  h1 { font-size: 24px; }
+  h1::before { content: "$ "; color: var(--mark); }
+  h1::after { content: "_"; color: var(--mark); margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { h1::after { animation: none; } }
+  .card h2::before { content: "> "; color: var(--mark); }
+  .card, .addr, .qr, .warn, .lang button, .btn { border-radius: 3px; }
+  .btn { font-size: 15px; }
+  .btn::before { content: "[ "; }
+  .btn::after { content: " ]"; }
+  .warn { border-style: dashed; font-size: 13px; }
+  .addr { color: var(--mark); }
+  /* Neon ">" marks, pulsing one card after another */
+  .card h2::before { font-weight: 700; animation: neon 1.6s ease-in-out infinite; }
+  .card:nth-child(2) h2::before { animation-delay: .53s; }
+  .card:nth-child(3) h2::before { animation-delay: 1.07s; }
+  @keyframes neon {
+    0%, 100% { color: #9cc9ff; text-shadow: 0 0 4px #7ab6ff, 0 0 10px #4d97ff, 0 0 20px #3b8cff, 0 0 34px #2f7bff, 0 0 52px #1f6feb, 0 0 72px #1158ff; }
+    50% { color: #4d97ff; text-shadow: 0 0 2px #4d97ff, 0 0 6px #2f7bff; }
+  }
+  @media (prefers-color-scheme: light) {
+    .card h2::before { animation-name: neon-light; }
+    @keyframes neon-light {
+      0%, 100% { color: #0969da; text-shadow: 0 0 2px rgba(9,105,218,.9), 0 0 10px rgba(9,105,218,.6), 0 0 22px rgba(9,105,218,.4); }
+      50% { color: #0969da; text-shadow: 0 0 1px rgba(9,105,218,.5); }
+    }
+  }
+  /* TON buttons keep their text on one line; if both do not fit, the second one moves under the first */
+  .row .btn { white-space: nowrap; }
+  /* Buttons: rise on hover or keyboard focus, sink with a blue ring on press */
+  .btn { transition: box-shadow .18s, transform .18s, filter .18s; }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(31,111,235,.45); filter: brightness(1.08); }
+  .btn:active { transform: scale(.97); filter: brightness(.92); box-shadow: 0 0 0 3px rgba(77,151,255,.55), 0 0 18px rgba(47,123,255,.6); transition-duration: .05s; }
+  @media (prefers-reduced-motion: reduce) {
+    .card h2::before { animation: none; color: var(--mark); }
+    .btn { transition: none; }
+    .btn:hover, .btn:focus-visible, .btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <strong>OpenWrt · Dreyk007</strong>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="uk">UA</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+  </div>
+
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <p class="builds">
+    <a href="https://github.com/Dreyk007/openwrt-ax3200">Xiaomi AX3200 / Redmi AX6S</a> ·
+    <a href="https://github.com/Dreyk007/openwrt-archer-a5v4-c50v4">TP-Link Archer A5 v4 / C50 v4</a>
+  </p>
+
+  <div class="grid" id="methods">
+
+    <section class="card" data-method="kofi">
+      <h2>Ko-fi</h2>
+      <p data-t="kofi_desc"></p>
+      <a class="btn" id="kofi-link" target="_blank" rel="noopener" data-t="kofi_btn"></a>
+    </section>
+
+    <section class="card" data-method="sponsors">
+      <h2>GitHub Sponsors</h2>
+      <p data-t="sponsors_desc"></p>
+      <a class="btn" id="sponsors-link" target="_blank" rel="noopener" data-t="sponsors_btn"></a>
+    </section>
+
+
+    <section class="card" data-method="crypto">
+      <h2>USDT / TON</h2>
+      <div class="ton">
+        <div class="ton-main">
+          <p data-t="crypto_desc"></p>
+          <div class="addr" id="ton-addr"></div>
+          <div class="warn" data-t="crypto_warn"></div>
+          <div class="row">
+            <button type="button" class="btn" id="ton-copy" data-t="copy"></button>
+            <a class="btn secondary" id="ton-open" data-t="open_wallet"></a>
+          </div>
+        </div>
+        <div class="qr" id="ton-qr" aria-hidden="true"></div>
+      </div>
+    </section>
+
+  </div>
+  <p class="empty" id="empty" hidden data-t="empty"></p>
+
+</main>
+
+<script src="qrcode.js"></script>
+<script>
+/* ===== Fill these in. A method with an empty value is hidden. ===== */
+const CONFIG = {
+  // GitHub login with an approved GitHub Sponsors profile. Leave "" until it is approved.
+  githubSponsors: "Dreyk007",
+  // Ko-fi page name: the part after ko-fi.com/
+  kofi: "dreyk007",
+  // Your own wallet address in the TON network (Tonkeeper etc.), not an exchange deposit address
+  tonAddress: "UQAvQOlt9yxJn1wTAV4gHEiXzD92BE2FA8pFOSHLNRm8QUOH"
+};
+/* =================================================================== */
+
+const T = {
+  uk: {
+    title: "Підтримати збірки OpenWrt",
+    lead: "Збірки безкоштовні та з відкритим кодом, і такими залишаться. Якщо прошивка або моя допомога в темі вам знадобилися, можна подякувати будь-яким способом нижче. Це дає мені час на оновлення, виправлення й тести на справжніх роутерах.",
+    kofi_desc: "Карткою, Apple Pay, Google Pay або PayPal. Реєстрація не потрібна.",
+    kofi_btn: "Підтримати через Ko-fi",
+    sponsors_desc: "Для тих, хто має акаунт GitHub. Разово або щомісяця, без комісії.",
+    sponsors_btn: "Підтримати на GitHub",
+    crypto_desc: "USDT або TON у мережі TON: з Tonkeeper, Telegram Wallet чи з біржі. Зручно, якщо картка не проходить.",
+    crypto_warn: "Лише мережа TON, зокрема для USDT.",
+    copy: "Скопіювати адресу",
+    copied: "Скопійовано",
+    open_wallet: "Відкрити в гаманці",
+    empty: "Способи підтримки скоро з’являться."
+  },
+  ru: {
+    title: "Поддержать сборки OpenWrt",
+    lead: "Сборки бесплатные и с открытым кодом, такими и останутся. Если прошивка или моя помощь в теме вам пригодились, можно поблагодарить любым способом ниже. Это даёт мне время на обновления, исправления и тесты на настоящих роутерах.",
+    kofi_desc: "Картой, Apple Pay, Google Pay или PayPal. Регистрация не нужна.",
+    kofi_btn: "Поддержать через Ko-fi",
+    sponsors_desc: "Для тех, у кого есть аккаунт GitHub. Разово или ежемесячно, без комиссии.",
+    sponsors_btn: "Поддержать на GitHub",
+    crypto_desc: "USDT или TON в сети TON: из Tonkeeper, Telegram Wallet или с биржи. Удобно, если карта не проходит.",
+    crypto_warn: "Только сеть TON, в том числе для USDT.",
+    copy: "Скопировать адрес",
+    copied: "Скопировано",
+    open_wallet: "Открыть в кошельке",
+    empty: "Способы поддержки скоро появятся."
+  },
+  en: {
+    title: "Support the OpenWrt builds",
+    lead: "The builds are free and open source, and they will stay that way. If the firmware or my help in the forums was useful, you can say thanks in any of the ways below. It gives me time for updates, fixes and tests on real routers.",
+    kofi_desc: "Card, Apple Pay, Google Pay or PayPal. No account needed.",
+    kofi_btn: "Support on Ko-fi",
+    sponsors_desc: "For those with a GitHub account. One-time or monthly, no fees.",
+    sponsors_btn: "Sponsor on GitHub",
+    crypto_desc: "USDT or TON on the TON network: from Tonkeeper, Telegram Wallet or an exchange. Handy if your card is declined.",
+    crypto_warn: "TON network only, USDT included.",
+    copy: "Copy address",
+    copied: "Copied",
+    open_wallet: "Open in wallet",
+    empty: "Ways to support will appear here soon."
+  },
+  es: {
+    title: "Apoya las compilaciones de OpenWrt",
+    lead: "Las compilaciones son gratuitas y de código abierto, y lo seguirán siendo. Si el firmware o mi ayuda en el foro te han sido útiles, puedes dar las gracias de cualquiera de las formas de abajo. Eso me da tiempo para actualizaciones, correcciones y pruebas en routers reales.",
+    kofi_desc: "Tarjeta, Apple Pay, Google Pay o PayPal. No hace falta registrarse.",
+    kofi_btn: "Apoyar en Ko-fi",
+    sponsors_desc: "Para quienes tienen cuenta de GitHub. Una vez o cada mes, sin comisiones.",
+    sponsors_btn: "Patrocinar en GitHub",
+    crypto_desc: "USDT o TON en la red TON: desde Tonkeeper, Telegram Wallet o un exchange. Útil si tu tarjeta es rechazada.",
+    crypto_warn: "Solo la red TON, también para USDT.",
+    copy: "Copiar dirección",
+    copied: "Copiado",
+    open_wallet: "Abrir billetera",
+    empty: "Pronto aparecerán aquí las formas de apoyo."
+  },
+  zh: {
+    title: "支持 OpenWrt 固件",
+    lead: "这些固件免费、开源，并将一直如此。如果固件或我在论坛中的帮助对你有用，可以通过下面任意一种方式表示感谢。这让我有更多时间进行更新、修复，并在真实路由器上测试。",
+    kofi_desc: "银行卡、Apple Pay、Google Pay 或 PayPal。无需注册。",
+    kofi_btn: "通过 Ko-fi 支持",
+    sponsors_desc: "适合有 GitHub 账号的用户。一次性或每月，无手续费。",
+    sponsors_btn: "在 GitHub 上赞助",
+    crypto_desc: "TON 网络上的 USDT 或 TON：可从 Tonkeeper、Telegram Wallet 或交易所转账。银行卡无法支付时很方便。",
+    crypto_warn: "仅限 TON 网络，USDT 也是如此。",
+    copy: "复制地址",
+    copied: "已复制",
+    open_wallet: "在钱包中打开",
+    empty: "支持方式即将上线。"
+  }
+};
+
+/* Language: ?lang=, then the visitor's saved choice, then the browser language if it is one of ours, else English. */
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  try { const s = localStorage.getItem("lang"); if (s && T[s]) return s; } catch (e) {}
+  for (const l of (navigator.languages || [navigator.language || ""])) {
+    const p = String(l).toLowerCase().slice(0, 2);
+    if (p === "uk") return "uk";
+    if (p === "ru" || p === "be" || p === "kk") return "ru";
+    if (p === "es") return "es";
+    if (p === "zh") return "zh";
+    if (p === "en") return "en";
+  }
+  return "en";
+}
+
+let lang = pickLang();
+
+function applyLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const v = T[l][el.dataset.t];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll(".lang button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  document.title = T[l].title;
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+  applyLang(b.dataset.lang);
+}));
+
+/* Fill the links and hide methods that are not configured. */
+const enabled = {
+  kofi: !!CONFIG.kofi,
+  sponsors: !!CONFIG.githubSponsors,
+  crypto: /^[A-Za-z0-9_-]{48}$/.test(CONFIG.tonAddress)
+};
+if (enabled.kofi) document.getElementById("kofi-link").href =
+  "https://ko-fi.com/" + encodeURIComponent(CONFIG.kofi);
+if (enabled.sponsors) document.getElementById("sponsors-link").href =
+  "https://github.com/sponsors/" + encodeURIComponent(CONFIG.githubSponsors);
+if (enabled.crypto) {
+  const a = CONFIG.tonAddress;
+  document.getElementById("ton-addr").textContent = a;
+  document.getElementById("ton-open").href = "ton://transfer/" + a;
+  if (typeof qrcode === "function") {
+    const q = qrcode(0, "M"); q.addData(a); q.make();
+    document.getElementById("ton-qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  } else {
+    document.getElementById("ton-qr").remove();
+  }
+  const btn = document.getElementById("ton-copy");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(a); }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("ton-addr"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy");
+    }
+    btn.textContent = T[lang].copied;
+    setTimeout(() => { btn.textContent = T[lang].copy; }, 2000);
+  });
+}
+
+const grid = document.getElementById("methods");
+["kofi", "sponsors", "crypto"].forEach(m => {
+  if (!enabled[m]) grid.querySelector('[data-method="' + m + '"]').remove();
+});
+if (!grid.children.length) document.getElementById("empty").hidden = false;
+
+applyLang(lang);
+</script>
+</body>
+</html>
